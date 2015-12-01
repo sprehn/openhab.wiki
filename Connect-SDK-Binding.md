@@ -47,10 +47,10 @@ Item strings simply consist of three components - the device name (can be an IP 
 The following class property combinations are, and their associated item types are shown below. The RO and RW in the Direction column indicate which properties are read only (RO) or read/write (RW) or write only (WO)
 
 | Class | Property     | Type Supported   | Direction| Description     |
-| ------------- | ------------- | ---------------- | --------------- |
+| ------------- | ------------- | ---------------- | --------------- |--------------- |
 | TVControl |channel|String|RW| TV channel |
 | TVControl | up | Switch |WO| One TV channel up |
-| TVControl | down | Switch | WO| One TV channel down |
+| TVControl | down | Switch | WO | One TV channel down |
 | TVControl | channelName | String | RO| Name of the current channel |  
 | TVControl | program  | String | RO| Name of the current program (untested - TV does not seem to provide value) |  
 | VolumeControl | volume | Number | RW | TV volume. Note this only produces reasonable values when using internal speakers. Connected to an external amp the volume can only be controlled using up and down. |
