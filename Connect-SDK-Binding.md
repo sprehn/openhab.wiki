@@ -44,11 +44,30 @@ Item strings simply consist of three components - the device name (can be an IP 
     
     String LG_TV0_Toast		{ connectsdk="lgwebostv.fritz.box:ToastControl:toast" }
 
-The following class property combinations are, and their associated item types are shown below. The R and RW in the description column indicate which properties are read only (RO) or read/write (RW).
+The following class property combinations are, and their associated item types are shown below. The RO and RW in the Direction column indicate which properties are read only (RO) or read/write (RW) or write only (WO)
 
-| Property     | Type Supported   | Description     |
-| ------------- | ---------------- | --------------- |
-| TODO       | Number | RO Current channel |
+| Class | Property     | Type Supported   | Direction| Description     |
+| ------------- | ------------- | ---------------- | --------------- |
+| TVControl |channel|String|RW| TV channel |
+| TVControl | up | Switch |WO| One TV channel up |
+| TVControl | down | Switch | WO| One TV channel down |
+| TVControl | channelName | String | RO| Name of the current channel |  
+| TVControl | program  | String | RO| Name of the current program (untested - TV does not seem to provide value) |  
+| VolumeControl | volume | Number | RW | TV volume. Note this only produces reasonable values when using internal speakers. Connected to an external amp the volume can only be controlled using up and down. |
+| VolumeControl | up | Switch | WO | One volume step up |
+| VolumeControl | down | Switch | WO | One volume step down |
+| VolumeControl | updown | Dimmer | WO | Up and down in one binding. This is an experiment. |
+| VolumeControl | mute | Switch | RW | Mute |
+| PowerControl  | power | Switch | WO | Power, only power off is currently supported by connect sdk for WebOS |
+| MediaControl | playState | String | RO | Play State (untested - TV does not seem to provide value) |
+| MediaControl | rewind | Switch | WO | Rewind |
+| MediaControl | play | Switch | WO | Play |
+| MediaControl | pause | Switch | WO | Pause |
+| MediaControl | forward | Switch | WO | Forward |
+| MediaControl | stop | Switch | WO | Stop |
+| ExternalInputControl | input | String | RW | Select external input, e.g. HDMI_1. (unclear how to select TV again) |
+| ToastControl | toast | String | WO | Display a notification message on the TV | 
+
 
 This is an example of a matching sitemap fragment:
 
