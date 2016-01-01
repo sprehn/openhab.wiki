@@ -75,7 +75,6 @@ This is an example of a matching sitemap fragment:
 		Switch item=LG_TV0_ChannelUp mappings=[ON="Up"]
 		Switch item=LG_TV0_ChannelDown mappings=[ON="Down"]
 		Text item=LG_TV0_ChannelName
-		Text item=LG_TV0_Program
 	}
 	Frame label="TVVolume" {
 		Text item=LG_TV0_Volume
