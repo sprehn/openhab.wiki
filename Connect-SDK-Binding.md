@@ -21,7 +21,6 @@ Item strings simply consist of three components - the device name (can be an IP 
     Switch LG_TV0_ChannelDown   "Channel Down" { connectsdk="lgwebostv.fritz.box:TVControl:down",  autoupdate="false" }
     /* read only properties */
     String LG_TV0_ChannelName	"Channel: [%s]" { connectsdk="lgwebostv.fritz.box:TVControl:channelName" }
-    String LG_TV0_Program    	"Program: [%s]" { connectsdk="lgwebostv.fritz.box:TVControl:program" }
     
     Number LG_TV0_Volume	 "Volume: [%s]" { connectsdk="192.168.1.128:VolumeControl:volume" }
     Switch LG_TV0_VolumeUp		 "Volume Up" { connectsdk="lgwebostv.fritz.box:VolumeControl:up", autoupdate="false" }
