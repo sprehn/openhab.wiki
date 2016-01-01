@@ -11,8 +11,6 @@ Other devices supported by the [ConnectSDK](http://connectsdk.com/) framework (e
 For installation of the binding, please see Wiki page [[Bindings]].
 
 ## Binding Configuration
-The binding polls each thermostat that is configured in your items, at the _refresh_ rate (as set in the cfg file - see below). 
-
 For this binding no configuration is required in your openhab.cfg file. It is all done in your items file.
 
 ## Item Binding Configuration
