@@ -123,3 +123,33 @@ Add a rule, such as this:
 
 
 After sending the WOL event to the TV it does takes a few seconds until device is detected on the network and openhab connects.
+
+
+## Toast Messages
+
+One of the great things about WebOS is that it allows you to send small messages to the TV and it will display them on the screen. As an example you could display who is calling (number or even real names) on your TV when the phone rings.
+
+Items (based on fritzbox binding)
+
+
+	Switch    Incoming_Call     "Call [%s]"              { fritzbox="inbound" }
+	Call      Active_Call       "Connected to [%2$s]"    { fritzbox="active"  }
+	Call      Incoming_Call_No  "Caller [%2$s]"          { fritzbox="inbound" } 
+
+
+Rule
+
+	rule "call on"
+	when
+		Item Incoming_Call changed to ON 
+	then
+		val CallType call = Incoming_Call_No.state as CallType
+		logInfo("incoming_call on", call.origNum.toString)
+		val HashMap<String, String> phoneBook =
+	        	newLinkedHashMap(
+				"01234567891" -> "Brother",
+				"01234567892" -> "Sister",
+				"01234567893" -> "Friend")
+		val String caller = phoneBook.getOrDefault(call.origNum.toString,call.origNum.toString)
+		LG_TV0_Toast.sendCommand("Call: "+ caller)
+	end
