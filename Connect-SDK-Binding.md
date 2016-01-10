@@ -127,7 +127,7 @@ After sending the WOL event to the TV it does takes a few seconds until device i
 
 ## Toast Messages
 
-One of the great things about WebOS is that it allows you to send small messages to the TV and it will display them on the screen. As an example you could display who is calling (number or even real names) on your TV when the phone rings.
+One of the great things about WebOS is, that it allows you to send small messages to the TV and it will display them as a little notification on the screen. As an example you could display who is calling (number or even real names) on your TV when the phone rings.
 
 Items (based on fritzbox binding)
 
