@@ -100,18 +100,25 @@ This is an example of a matching sitemap fragment:
 
 
 
-Powering ON
+## Powering ON
 
 Connect SDK currently does not support powering ON WebOS Devices (WebOSTVService does not support capability PowerControl.ON). However, there is an alternative way to power on the device via wake on lan. To do this, you need to include and configure the WOL binding.
 
 Add an item, such as this
+
+
 	Switch LG_TV0_WOL   	 "Power WOL" { wol="192.168.1.255#3c:cd:93:c2:20:e0" }
+
+
 Note: Network Broadcast IP, not device IP and device's MAC address:
 
 Add a rule, such as this:
+
+
 	Item LG_TV0_Power received command ON
 	then
 		sendCommand( LG_TV0_WOL, ON) 
 	end
+
 
 After sending the WOL event to the TV it does takes a few seconds until device is detected on the network and openhab connects.
