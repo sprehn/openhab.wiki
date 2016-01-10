@@ -102,7 +102,8 @@ This is an example of a matching sitemap fragment:
 
 ## Powering ON
 
-Connect SDK currently does not support powering ON WebOS Devices (WebOSTVService does not support capability PowerControl.ON). However, there is an alternative way to power on the device via wake on lan. To do this, you need to include and configure the WOL binding.
+Connect SDK currently does not support powering on WebOS devices (WebOSTVService does not support capability PowerControl.ON). However, there is an alternative way to power on the device via wake on lan. In the settings menu of your TV you need to enable the option to allow Apps to remotely turn on the television.
+In openhab, you need to include and configure the WOL binding.
 
 Add an item, such as this
 
