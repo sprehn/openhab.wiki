@@ -28,7 +28,7 @@ Item strings simply consist of three components - the device name (can be an IP 
     Dimmer LG_TV0_VolumeUpDown	"Volume"  { connectsdk="lgwebostv.fritz.box:VolumeControl:updown"}
     Switch LG_TV0_Mute	 	 "Mute" { connectsdk="lgwebostv.fritz.box:VolumeControl:mute" }
     
-    Switch LG_TV0_Power	 	 "Power" { connectsdk="lgwebostv.fritz.box:PowerControl:power" }
+    Switch LG_TV0_Power	 	 "Power" { connectsdk="lgwebostv.fritz.box:PowerControl:power", autoupdate="false" }
     
     String LG_TV0_MediaPlayState "State" { connectsdk="lgwebostv.fritz.box:MediaControl:playState"}
     Switch LG_TV0_MediaRewind	"Rewind"  { connectsdk="lgwebostv.fritz.box:MediaControl:rewind", autoupdate="false" }
@@ -96,3 +96,22 @@ This is an example of a matching sitemap fragment:
 		Switch item=LG_TV0_MediaForward mappings=[ON="Forward"]
 		Switch item=LG_TV0_MediaStop mappings=[ON="Stop"]
 	}
+
+
+
+
+Powering ON
+
+Connect SDK currently does not support powering ON WebOS Devices (WebOSTVService does not support capability PowerControl.ON). However, there is an alternative way to power on the device via wake on lan. To do this, you need to include and configure the WOL binding.
+
+Add an item, such as this
+	Switch LG_TV0_WOL   	 "Power WOL" { wol="192.168.1.255#3c:cd:93:c2:20:e0" }
+Note: Network Broadcast IP, not device IP and device's MAC address:
+
+Add a rule, such as this:
+	Item LG_TV0_Power received command ON
+	then
+		sendCommand( LG_TV0_WOL, ON) 
+	end
+
+After sending the WOL event to the TV it does takes a few seconds until device is detected on the network and openhab connects.
