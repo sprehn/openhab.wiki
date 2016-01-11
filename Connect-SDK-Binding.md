@@ -1,5 +1,5 @@
 Connect SDK binding is currently work in progress.
-You can beta test [this version](https://github.com/sprehn/openhab/releases/tag/connectsdk-1.8.0-snapshot-201601012332), if you like.
+You can beta test [these releases](https://github.com/sprehn/openhab/releases/), if you like.
 
 Documentation of the Connect SDK binding Bundle
 
