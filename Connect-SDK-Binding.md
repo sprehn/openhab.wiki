@@ -11,7 +11,12 @@ Other devices supported by the [ConnectSDK](http://connectsdk.com/) framework (e
 For installation of the binding, please see Wiki page [[Bindings]].
 
 ## Binding Configuration
-For this binding no configuration is required in your openhab.cfg file. It is all done in your items file.
+For this binding no configuration is required in your openhab.cfg file. An optional configuration entry exists to configure the local ip.
+
+    ############################## Connect SDK Binding #########################
+    # Local IP to bind to. This is optional and only has to be set if the binding is unable to detect it.
+    #connectsdk:localIp=192.168.1.117
+
 
 ## Item Binding Configuration
 Item strings simply consist of three components - the device name (can be an IP or hostname on your network), the Control Class and the actual property. All three parameters are only separated by a colon.
