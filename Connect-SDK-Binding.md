@@ -132,7 +132,19 @@ After sending the WOL event to the TV it does takes a few seconds until device i
 
 ## Toast Messages
 
-One of the great things about WebOS is, that it allows you to send small messages to the TV and it will display them as a little notification on the screen. As an example you could display who is calling (number or even real names) on your TV when the phone rings.
+One of the great things about WebOS is, that it allows you to send small messages to the TV and it will display them as a little notification on the screen. 
+
+As an example you could send a toast message to the TV once the TV connects to openhab when it is powered on.
+    
+	rule "Welcome Message"
+	when 
+	Item LG_TV0_Power changed to ON
+	then
+		LG_TV0_Toast.sendCommand("Welcome to Openhab")
+	end
+
+
+As another example you could display who is calling (number or even real names) on your TV when the phone rings.
 
 Items (based on fritzbox binding)
 
